@@ -81,7 +81,7 @@ Show every booking with the attendee's name and the event's title, including can
 **Explanation:**
 The `bookings` table is joined to `users` through `attendee_id` and to `events` through `event_id`, both with `INNER JOIN`.
 Every booking has a valid user and a valid event because of the foreign keys, so no booking is lost.
-Confirmed and cancelled bookings both appear, and `ORDER BY` booking ID gives the required order.
+Confirmed and cancelled bookings both appear and `ORDER BY` booking ID gives the required order.
 
 ### Query 2: NOT EXISTS
 **Requirement:**
@@ -97,7 +97,7 @@ An event whose only bookings were cancelled still has booking history, so it is 
 List tech events that still have at least one available seat and start on or after 1 February 2027 at 09:00 in Dhaka.
 
 **Explanation:**
-Three conditions are joined with `AND`: the category is `tech`, `available_seats` is at least 1, and the event date is on or after `2027-02-01 09:00:00+06` (the cutoff time itself is included).
+Three conditions are joined with `AND`: the category is `tech`, `available_seats` is at least 1 and the event date is on or after `2027-02-01 09:00:00+06` (the cutoff time itself is included).
 An event that is fully booked is filtered out.
 The result is sorted by start time, then by event ID.
 
